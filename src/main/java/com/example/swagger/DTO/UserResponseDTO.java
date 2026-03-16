@@ -1,4 +1,4 @@
-package com.example.swagger.dto;
+package com.example.swagger.DTO;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;

@@ -1,7 +1,7 @@
 package com.example.swagger.controller;
 
-import com.example.swagger.dto.UserRequestDTO;
-import com.example.swagger.dto.UserResponseDTO;
+import com.example.swagger.DTO.UserRequestDTO;
+import com.example.swagger.DTO.UserResponseDTO;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -15,16 +15,16 @@ import java.util.Map;
 public class TestController {
 
     // 기본적인 GET 요청 (Swagger UI에서 테스트 가능)
-    @GetMapping("/hello")
+    @GetMapping("/hey")
     public String hello() {
-        return "Hello, Swagger!";
+        return "Chonaeun goodman and sweet";
     }
 
     // 단순 GET 요청 - 사용자 정보 조회
-    @GetMapping("/user/{id}")
+    @GetMapping("/hi/{id}")
     public UserResponseDTO getUser(
             @Parameter(description = "조회할 사용자 ID", example = "123") @PathVariable String id) {
-        return new UserResponseDTO(id, "John Doe", "johndoe@example.com");
+        return new UserResponseDTO(id, "Cho naeun", "chonaeun@example.com");
     }
 
     // POST 요청 - 사용자 생성
