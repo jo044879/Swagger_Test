@@ -13,9 +13,9 @@ public class UserResponseDTO {
     @Schema(description = "사용자 ID", example = "123")
     private String id;
 
-    @Schema(description = "사용자 이름", example = "Alice")
+    @Schema(description = "사용자 이름", example = "cho")
     private String name;
 
-    @Schema(description = "사용자 이메일", example = "alice@example.com")
+    @Schema(description = "사용자 이메일", example = "chonauen@example.com")
     private String email;
 }

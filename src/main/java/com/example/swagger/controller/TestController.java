@@ -2,8 +2,6 @@ package com.example.swagger.controller;
 
 import com.example.swagger.DTO.UserRequestDTO;
 import com.example.swagger.DTO.UserResponseDTO;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,14 +18,14 @@ public class TestController {
         return "Chonaeun goodman and sweet";
     }
 
-    // 단순 GET 요청 - 사용자 정보 조회
-    @GetMapping("/hi/{id}")
+    // 단순 GET 요청
+    @GetMapping("/by/{id}")
     public UserResponseDTO getUser(
             @Parameter(description = "조회할 사용자 ID", example = "123") @PathVariable String id) {
         return new UserResponseDTO(id, "Cho naeun", "chonaeun@example.com");
     }
 
-    // POST 요청 - 사용자 생성
+    // POST 요청
     @PostMapping("/user")
     public UserResponseDTO createUser(
             @RequestBody // <-- Spring의 @RequestBody만 사용
@@ -35,7 +33,7 @@ public class TestController {
         return new UserResponseDTO("999", request.getName(), request.getEmail());
     }
 
-    // PUT 요청 - 사용자 정보 업데이트
+    // PUT 요청
     @PutMapping("/user/{id}")
     public UserResponseDTO updateUser(
             @Parameter(description = "업데이트할 사용자 ID", example = "456") @PathVariable String id,
@@ -44,7 +42,7 @@ public class TestController {
         return new UserResponseDTO(id, request.getName(), request.getEmail());
     }
 
-    // DELETE 요청 - 사용자 삭제
+    // DELETE 요청
     @DeleteMapping("/user/{id}")
     public Map<String, String> deleteUser(
             @Parameter(description = "삭제할 사용자 ID", example = "789") @PathVariable String id) {
@@ -54,7 +52,7 @@ public class TestController {
         return response;
     }
 
-    // Query Parameter 사용 예제
+    // Query Parameter
     @GetMapping("/search")
     public Map<String, String> search(
             @Parameter(description = "검색할 키워드", example = "Java") @RequestParam String keyword) {
